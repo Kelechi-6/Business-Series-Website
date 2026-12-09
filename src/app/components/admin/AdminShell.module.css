@@ -1,0 +1,78 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.skipLink {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--admin-radius-sm);
+  background: var(--admin-ink);
+  color: var(--admin-sidebar-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skipLink:focus-visible {
+  top: 16px;
+  outline: 2px solid var(--admin-accent-light);
+  outline-offset: 2px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  padding: 0;
+  background: rgba(31, 28, 24, 0.42);
+  cursor: pointer;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: 24px 16px 64px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: 28px 28px 72px;
+  }
+}
+
+@media (min-width: 960px) {
+  .workspace {
+    margin-left: 264px;
+  }
+
+  .main {
+    padding: 32px 40px 80px;
+  }
+
+  .overlay {
+    display: none;
+  }
+}

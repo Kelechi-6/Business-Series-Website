@@ -1,0 +1,164 @@
+.layout {
+  display: grid;
+  gap: 24px;
+}
+
+.list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.item:hover {
+  background: var(--admin-bg);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+
+.itemActive {
+  border-color: var(--admin-line);
+  background: var(--admin-accent-soft);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--admin-ink);
+  color: var(--admin-sidebar-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.itemText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14.5px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.nameUnread {
+  font-weight: 700;
+}
+
+.subject {
+  overflow: hidden;
+  font-size: 13.5px;
+  color: var(--admin-ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--admin-ink-soft);
+}
+
+.unreadDot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--admin-accent);
+}
+
+.message {
+  display: grid;
+  gap: 20px;
+}
+
+.messageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--admin-accent-strong);
+}
+
+.email:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+
+.body {
+  max-width: 68ch;
+  white-space: pre-line;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--admin-radius-sm);
+  background: transparent;
+  color: var(--admin-error);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.deleteButton:hover {
+  background: var(--admin-error-soft);
+}
+
+.deleteButton:focus-visible {
+  outline: 2px solid var(--admin-error);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+}

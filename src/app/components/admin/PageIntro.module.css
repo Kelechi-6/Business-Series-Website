@@ -1,0 +1,20 @@
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: -8px;
+}
+
+.description {
+  max-width: 640px;
+  font-size: 16px;
+  color: var(--admin-ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
