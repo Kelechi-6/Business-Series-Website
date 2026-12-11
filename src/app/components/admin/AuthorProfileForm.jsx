@@ -15,6 +15,7 @@ const EMPTY_PROFILE = {
   tagline: '',
   bio: '',
   location: '',
+  phone: '',
   email: '',
   website: '',
   portraitUrl: '',
@@ -46,6 +47,7 @@ export default function AuthorProfileForm({ profile }) {
     formData.append('tagline', values.tagline);
     formData.append('bio', values.bio);
     formData.append('location', values.location);
+    formData.append('phone', values.phone);
     formData.append('email', values.email);
     formData.append('website', values.website);
     formData.append('portraitUrl', values.portraitUrl || '');
@@ -120,6 +122,15 @@ export default function AuthorProfileForm({ profile }) {
                 autoComplete="email"
                 value={values.email}
                 onChange={updateField('email')}
+              />
+              <FormField
+                id="author-phone"
+                type="tel"
+                label="WhatsApp number"
+                hint="Enter phone number for WhatsApp contact (e.g., +234 123 456 7890)"
+                placeholder="+234 123 456 7890"
+                value={values.phone}
+                onChange={updateField('phone')}
               />
               <FormField
                 id="author-website"

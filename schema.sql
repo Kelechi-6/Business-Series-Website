@@ -99,6 +99,8 @@ CREATE TABLE IF NOT EXISTS author_profile (
     biography TEXT,
     profile_image_url VARCHAR(500),
     email VARCHAR(255),
+    location VARCHAR(255),
+    phone_number VARCHAR(50),
     social_links JSONB,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -410,6 +412,32 @@ CREATE POLICY "Admins can delete profile images"
         bucket_id = 'profile-img' AND
         is_admin_user()
     );
+
+-- ============================================================================
+-- 9. MIGRATION: ADD LOCATION AND PHONE NUMBER TO AUTHOR_PROFILE
+-- ============================================================================
+
+-- Add location column to author_profile table (if it doesn't exist)
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'author_profile' AND column_name = 'location'
+    ) THEN
+        ALTER TABLE author_profile ADD COLUMN location VARCHAR(255);
+    END IF;
+END $$;
+
+-- Add phone_number column to author_profile table (if it doesn't exist)
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'author_profile' AND column_name = 'phone_number'
+    ) THEN
+        ALTER TABLE author_profile ADD COLUMN phone_number VARCHAR(50);
+    END IF;
+END $$;
 
 -- ============================================================================
 -- END OF SCHEMA

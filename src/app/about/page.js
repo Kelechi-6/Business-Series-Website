@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { getAuthor } from '../../../lib/data';
 import { SiteFooter, SiteHeader } from '../components/site-shell';
 
@@ -62,10 +62,11 @@ export default async function AboutPage() {
           </div>
           <div className="social-links">
             {author.email && <a href={`mailto:${author.email}`}>{author.email}<ArrowUpRight size={15} /></a>}
+            {author.phone_number && <a href={`https://wa.me/${author.phone_number.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><Phone size={15} /> WhatsApp<ArrowUpRight size={15} /></a>}
             {socials.map(([label, href]) => (
               <a key={label} href={href.startsWith('http') ? href : `https://${href}`} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={15} /></a>
             ))}
-            {!author.email && !socials.length && <a href="/contact">Send a note<ArrowUpRight size={15} /></a>}
+            {!author.email && !author.phone_number && !socials.length && <a href="/contact">Send a note<ArrowUpRight size={15} /></a>}
           </div>
         </section>
       </main>

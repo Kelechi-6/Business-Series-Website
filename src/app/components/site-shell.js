@@ -14,7 +14,7 @@ export function SiteHeader({ author }) {
         <span className="wordmark-mark">A.</span><span>{name}</span>
       </Link>
       <nav className="main-nav" aria-label="Main navigation">
-        <Link href="/books">Books</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
+        <Link href="/books">Books</Link><Link href="/resources">Resources</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
       </nav>
       <Link className="header-cta" href="/books">Explore the collection <ArrowUpRight size={15} /></Link>
       <div className="mobile-nav">
@@ -30,6 +30,7 @@ export function SiteHeader({ author }) {
         </button>
         <nav className={`mobile-nav-panel ${isMobileMenuOpen ? 'open' : ''}`} aria-label="Mobile navigation">
           <Link href="/books" onClick={() => setIsMobileMenuOpen(false)}>Books</Link>
+          <Link href="/resources" onClick={() => setIsMobileMenuOpen(false)}>Resources</Link>
           <Link href="/about" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
           <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
         </nav>
@@ -61,7 +62,7 @@ export function SiteFooter({ author }) {
           <ul className="footer-links">
             <li><Link href="/books">All playbooks</Link></li>
             <li><Link href="/books">Playbook series</Link></li>
-            <li><Link href="/">Resources & insights</Link></li>
+            <li><Link href="/resources">Resources & insights</Link></li>
           </ul>
         </div>
         <div className="footer-section">
