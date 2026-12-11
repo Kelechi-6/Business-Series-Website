@@ -23,10 +23,6 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-function isUnread(message) {
-  return !message.is_read;
-}
-
 async function checkAuth() {
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -57,19 +53,11 @@ async function Shell({ children }) {
   }
 
   const supabase = await createClient();
-  const [messagesResult, profileResult] = await Promise.all([
-    supabase.from("contact_messages").select("*").limit(500),
-    supabase.from("author_profile").select("*").single(),
-  ]);
-
-  const hasUnreadMessages = (messagesResult.data || []).some(isUnread);
+  const profileResult = await supabase.from("author_profile").select("*").single();
   const authorProfile = profileResult.data || null;
 
   return (
-    <AdminShell
-      hasUnreadMessages={hasUnreadMessages}
-      authorProfile={authorProfile}
-    >
+    <AdminShell authorProfile={authorProfile}>
       {children}
     </AdminShell>
   );

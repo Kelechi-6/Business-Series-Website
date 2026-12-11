@@ -5,7 +5,7 @@ import AdminHeader from './AdminHeader';
 import AdminSidebar from './AdminSidebar';
 import styles from './AdminShell.module.css';
 
-export default function AdminShell({ children, hasUnreadMessages = false, authorProfile = null }) {
+export default function AdminShell({ children, authorProfile = null }) {
   const [isNavOpen, setIsNavOpen] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,6 @@ export default function AdminShell({ children, hasUnreadMessages = false, author
         <AdminHeader
           isNavOpen={isNavOpen}
           onMenuToggle={() => setIsNavOpen((open) => !open)}
-          hasUnreadMessages={hasUnreadMessages}
           authorProfile={authorProfile}
         />
         <main id="admin-main" className={styles.main} tabIndex={-1}>

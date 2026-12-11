@@ -15,6 +15,7 @@ const EMPTY_BOOK = {
   isbn: '',
   publishedYear: '',
   synopsis: '',
+  purchaseUrl: '',
   coverImage: null,
   coverFile: null,
   isPublished: false,
@@ -50,6 +51,7 @@ export default function BookForm({ book }) {
     formData.append('subtitle', values.subtitle);
     formData.append('isbn', values.isbn);
     formData.append('synopsis', values.synopsis);
+    formData.append('purchaseUrl', values.purchaseUrl || '');
     formData.append('coverImage', values.coverImage || '');
     if (values.coverFile) {
       formData.append('coverFile', values.coverFile);
@@ -120,6 +122,14 @@ export default function BookForm({ book }) {
                 rows={6}
                 value={values.synopsis}
                 onChange={updateField('synopsis')}
+              />
+              <FormField
+                id="book-purchase-url"
+                type="url"
+                label="Purchase URL"
+                placeholder="https://"
+                value={values.purchaseUrl}
+                onChange={updateField('purchaseUrl')}
               />
             </div>
           </Panel>

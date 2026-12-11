@@ -3,11 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, ChevronRight, Menu, Search } from 'lucide-react';
+import { ChevronRight, Menu, Search } from 'lucide-react';
 import { ADMIN_ROOT, getAdminRouteInfo } from '@/lib/admin/navigation';
 import styles from './AdminHeader.module.css';
 
-export default function AdminHeader({ isNavOpen = false, onMenuToggle, hasUnreadMessages = false, authorProfile = null }) {
+export default function AdminHeader({ isNavOpen = false, onMenuToggle, authorProfile = null }) {
   const pathname = usePathname();
   const { title, crumbs } = getAdminRouteInfo(pathname);
   const trail = [ADMIN_ROOT, ...crumbs];
@@ -63,15 +63,6 @@ export default function AdminHeader({ isNavOpen = false, onMenuToggle, hasUnread
             className={styles.searchInput}
           />
         </div>
-
-        <button
-          type="button"
-          className={styles.iconButton}
-          aria-label={hasUnreadMessages ? 'Notifications, unread messages' : 'Notifications'}
-        >
-          <Bell size={19} strokeWidth={1.75} aria-hidden="true" />
-          {hasUnreadMessages && <span className={styles.notificationDot} aria-hidden="true" />}
-        </button>
 
         <div className={styles.profile}>
           <Image

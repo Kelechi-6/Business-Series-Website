@@ -137,21 +137,6 @@
   outline: none;
 }
 
-.notificationDot {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--admin-accent);
-  box-shadow: 0 0 0 2px var(--admin-surface);
-}
-
-.iconButton {
-  position: relative;
-}
-
 .profile {
   display: flex;
   align-items: center;

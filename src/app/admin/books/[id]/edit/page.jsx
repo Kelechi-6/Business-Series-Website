@@ -32,6 +32,7 @@ export default async function AdminEditBookPage({ params }) {
     isbn: book.slug || '',
     publishedYear: book.created_at ? book.created_at.slice(0, 4) : '',
     synopsis: book.description || '',
+    purchaseUrl: book.purchase_url || '',
     coverImage: book.cover_image_url || '',
     isPublished: book.is_published,
     isFeatured: book.is_featured,
