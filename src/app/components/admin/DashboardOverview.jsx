@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen, CircleCheck, FileText, Mail, Settings, Star, UserRound } from 'lucide-react';
@@ -8,6 +10,27 @@ import StatCard from './StatCard';
 import StatusBadge from './StatusBadge';
 import { formatDate } from '@/lib/admin/format';
 import styles from '../../components/admin/DashboardOverview.module.css';
+
+function timeAgo(iso) {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "";
+
+  const minutes = Math.max(0, Math.floor((Date.now() - then) / 60000));
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} day${days === 1 ? "" : "s"} ago`;
+
+  return new Date(iso).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
 
 const ACTIVITY_ICONS = {
   book: BookOpen,
@@ -79,7 +102,7 @@ export default function DashboardOverview({ stats, activity, recentBooks }) {
                   </span>
                   <div className={styles.activityText}>
                     <p>{item.message}</p>
-                    <p className={styles.muted}>{item.timeAgo}</p>
+                    <p className={styles.muted}>{timeAgo(item.timestamp)}</p>
                   </div>
                 </li>
               );
