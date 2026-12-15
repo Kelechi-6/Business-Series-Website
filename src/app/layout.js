@@ -38,6 +38,9 @@ export async function generateMetadata() {
     // metadataBase: getSiteUrl(),
     title: { default: `${name} — Books & Ideas`, template: `%s · ${name}` },
     description,
+    icons: {
+      icon: '/favicon.svg',
+    },
     openGraph: {
       type: "website",
       title: `${name} — Books & Ideas`,
